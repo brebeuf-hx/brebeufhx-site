@@ -98,7 +98,27 @@
                         <button type="submit" class="flex justify-center items-center px-4 py-3 text-lg font-semibold bg-gradient-to-r from-white rounded-lg shadow-lg transition-all transform to-ice-blue-100 text-ice-blue-700 hover:shadow-xl hover:translate-x-1" data-en="Submit →" data-fr="M'abonner →">Submit →</button>
                     </form> -->
                 </div>
-                <p id="countdown" class="mt-6 text-lg font-medium tabular-nums opacity-90 drop-shadow-md"></p>
+                <div id="countdown" class="flex gap-3 justify-center items-start mt-10 drop-shadow-md md:gap-5">
+                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
+                        <span id="cd-days" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
+                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="days" data-fr="jours">days</span>
+                    </div>
+                    <span class="text-4xl font-bold opacity-60 md:text-5xl">:</span>
+                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
+                        <span id="cd-hours" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
+                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="hours" data-fr="heures">hours</span>
+                    </div>
+                    <span class="text-4xl font-bold opacity-60 md:text-5xl">:</span>
+                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
+                        <span id="cd-minutes" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
+                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="minutes" data-fr="minutes">minutes</span>
+                    </div>
+                    <span class="text-4xl font-bold opacity-60 md:text-5xl">:</span>
+                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
+                        <span id="cd-seconds" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
+                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="seconds" data-fr="secondes">seconds</span>
+                    </div>
+                </div>
                 <!-- <p class="mx-auto mt-4 text-sm text-white/80" data-en="We'll notify you when registration opens and share exclusive updates!" data-fr="On te notifiera quand les inscriptions ouvrent et on te partagera des mises à jour exclusives!">We'll notify you when registration opens and share exclusive updates!</p> -->
             </div>
             <div class="absolute right-0 bottom-0 left-0 h-16 bg-white icicle" style="clip-path: polygon(0 100%, 0 90%, 15% 60%, 30% 75%, 45% 40%, 60% 83%, 75% 50%, 90% 70%, 100% 30%, 100% 100%, 0 100%)"></div>
