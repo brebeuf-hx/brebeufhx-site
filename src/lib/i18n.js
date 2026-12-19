@@ -46,7 +46,7 @@ export function switchLanguage() {
 
     // Update button text
     const langBtn = document.querySelector('#lang-btn');
-    langBtn.textContent = document.documentElement.lang === 'en' ? '🇫🇷' : '🇺🇸';
+    langBtn.textContent = document.documentElement.lang === 'en' ? 'FR' : 'EN';
 
     // Update all translatable elements
     updateTextLanguage();
