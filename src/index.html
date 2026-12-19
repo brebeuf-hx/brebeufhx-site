@@ -6,12 +6,12 @@
 
         <!-- Metadata -->
         <title>BrébeufHx 10.0</title>
-        <meta name="description" content="BrebeufHx is a free pre-university hackathon for everyone, from advanced programmers to those who wants to learn, improve their coding skills or participate in fun activities." />
+        <meta name="description" content="BrebeufHx is a free pre-university hackathon for everyone, from advanced programmers to those who want to learn, improve their coding skills or participate in fun activities." />
         <link rel="icon" sizes="16x16 24x24 32x32 48x48 64x64 72x72 96x96 128x128" href="./assets/favicon.ico" type="image/x-icon" />
         <!-- https://developer.x.com/en/docs/x-for-websites/cards/overview/markup -->
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="og:title" content="BrébeufHx 10.0" />
-        <meta name="og:description" content="BrebeufHx is a free pre-university hackathon for everyone, from advanced programmers to those who wants to learn, improve their coding skills or participate in fun activities." />
+        <meta name="og:description" content="BrebeufHx is a free pre-university hackathon for everyone, from advanced programmers to those who want to learn, improve their coding skills or participate in fun activities." />
         <meta name="og:image" content="./assets/social-banner.webp" />
         <meta name="og:image:alt" content="A picture taken from outside the Old Chapel at Jean-de-Brébeuf College. The sides of the doors, wide open, are visible from the sides, and inside is present the usual hubbub seen at a Hackathon, with mentors and participants in frame either sitting or moving around. The logo of BrébeufHx, a white vector brain, is present on top of the word BREBEUFHX in a futuristic round font. The entire image is tinted with a cyan-like color." />
 
@@ -98,6 +98,27 @@
                         <button type="submit" class="flex justify-center items-center px-4 py-3 text-lg font-semibold bg-gradient-to-r from-white rounded-lg shadow-lg transition-all transform to-ice-blue-100 text-ice-blue-700 hover:shadow-xl hover:translate-x-1" data-en="Submit →" data-fr="M'abonner →">Submit →</button>
                     </form> -->
                 </div>
+                <div id="countdown" class="flex gap-3 justify-center items-start mt-10 drop-shadow-md md:gap-5">
+                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
+                        <span id="cd-days" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
+                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="days" data-fr="jours">days</span>
+                    </div>
+                    <span class="text-4xl font-bold opacity-60 md:text-5xl">:</span>
+                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
+                        <span id="cd-hours" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
+                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="hours" data-fr="heures">hours</span>
+                    </div>
+                    <span class="text-4xl font-bold opacity-60 md:text-5xl">:</span>
+                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
+                        <span id="cd-minutes" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
+                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="minutes" data-fr="minutes">minutes</span>
+                    </div>
+                    <span class="text-4xl font-bold opacity-60 md:text-5xl">:</span>
+                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
+                        <span id="cd-seconds" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
+                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="seconds" data-fr="secondes">seconds</span>
+                    </div>
+                </div>
                 <!-- <p class="mx-auto mt-4 text-sm text-white/80" data-en="We'll notify you when registration opens and share exclusive updates!" data-fr="On te notifiera quand les inscriptions ouvrent et on te partagera des mises à jour exclusives!">We'll notify you when registration opens and share exclusive updates!</p> -->
             </div>
             <div class="absolute right-0 bottom-0 left-0 h-16 bg-white icicle" style="clip-path: polygon(0 100%, 0 90%, 15% 60%, 30% 75%, 45% 40%, 60% 83%, 75% 50%, 90% 70%, 100% 30%, 100% 100%, 0 100%)"></div>
@@ -130,7 +151,7 @@
                         title-en="Win Prizes" 
                         title-fr="Gagne des Prix"
                         description-en="Compete for amazing prizes and recognition in the Montreal tech community"
-                        description-fr="Cours la chance de gagner pour des prix incroyables et d'obtenir de la reconnaissance dans la communauté tech de Montréal">
+                        description-fr="Cours la chance de gagner des prix incroyables et d'obtenir de la reconnaissance dans la communauté tech de Montréal">
                     </feature-card>
                 </div>
                 <!-- image carrousel here -->
@@ -144,7 +165,7 @@
                 <h2 class="my-8 text-5xl font-bold text-center drop-shadow-lg animate-scroll" data-en="Last year, we had..." data-fr="L'année dernière, on avait...">Last year, we had...</h2>
                 <p class="mx-auto mb-16 max-w-2xl text-xl text-center opacity-90 animate-scroll" data-en="An incredible weekend of innovation and collaboration" data-fr="Un weekend incroyable d'innovation et de collaboration">An incredible weekend of innovation and collaboration</p>
                 <div class="grid grid-cols-1 gap-8 text-center md:grid-cols-3">
-                    <stats-card class="animate-scroll" number="8" label-en="activities & workshops" label-fr="activitées & ateliers"></stats-card>
+                    <stats-card class="animate-scroll" number="8" label-en="activities & workshops" label-fr="activités & ateliers"></stats-card>
                     <stats-card class="animate-scroll" number="180+" label-en="participants" label-fr="participants"></stats-card>
                     <stats-card class="animate-scroll" number="9" label-en="schools" label-fr="écoles"></stats-card>
                     <stats-card class="animate-scroll" number="2" label-en="tracks" label-fr="cheminements"></stats-card>
@@ -279,7 +300,7 @@
             <div id="partners" class="relative z-10 mt-8 px-5 mx-auto max-w-6xl">
                 <div class="my-16 text-center">
                     <h2 class="mb-4 text-5xl font-bold  text-gray-800 drop-shadow-sm animate-scroll" data-en="Our Partners" data-fr="Nos partenaires">Our Partners</h2>
-                    <p class="mx-auto max-w-3xl text-xl text-ice-blue-800 animate-scroll" data-en="We're proud to work with these amazing organizations." data-fr="On est fier de travailler avec ces organisations">We're proud to work with these amazing organizations.</p>
+                    <p class="mx-auto max-w-3xl text-xl text-ice-blue-800 animate-scroll" data-en="We're proud to work with these amazing organizations." data-fr="On est fiers de travailler avec ces organisations.">We're proud to work with these amazing organizations.</p>
                 </div>
                 <div class="space-y-12">
                     <div class="flex flex-row justify-center place-items-center gap-8 animate-scroll overflow-hidden md:start">
@@ -310,14 +331,14 @@
             <!-- Change bg back to bg-white with Schedule section -->
             <div class="absolute top-0 right-0 left-0 z-10 h-20 icicle bg-ice-blue-300" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 80% 60%, 60% 100%, 40% 40%, 20% 100%, 0 60%)"></div>
             <div class="relative z-20 px-5 mx-auto max-w-6xl">
-                <h2 class="my-16 text-5xl font-bold text-center drop-shadow-lg animate-scroll" data-en="Ready to join? ❄️" data-fr="Prêt à participer ? ❄️">Ready to Join? ❄️</h2>
+                <h2 class="my-16 text-5xl font-bold text-center drop-shadow-lg animate-scroll" data-en="Ready to join? ❄️" data-fr="Prêt à participer? ❄️">Ready to Join? ❄️</h2>
                 <div class="grid gap-12 register-content md:grid-cols-2">
                     <div class="flex flex-col justify-start items-start p-8 rounded-lg border backdrop-blur-md animate-scroll bg-white/10 border-white/20">
-                        <h3 class="mb-4 text-2xl font-bold text-white" data-en="Who can participate?" data-fr="Qui peut participer ?">Who can participate?</h3>
+                        <h3 class="mb-4 text-2xl font-bold text-white" data-en="Who can participate?" data-fr="Qui peut participer?">Who can participate?</h3>
                         <ul class="space-y-2 list-disc list-inside">
                             <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="High school students (Secondary 1-5)" data-fr="Étudiants du secondaire (Secondaire 1-5)">High school students (Secondary 1-5)</span></li>
                             <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="CÉGEP students" data-fr="Étudiants du CÉGEP">CÉGEP students</span></li>
-                            <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="All skill levels welcome!" data-fr="Tous les niveaux de compétence sont les bienvenus !">All skill levels welcome!</span></li>
+                            <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="All skill levels welcome!" data-fr="Tous les niveaux de compétence sont les bienvenus!">All skill levels welcome!</span></li>
                             <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="No coding experience required" data-fr="Aucune expérience en programmation requise">No coding experience required</span></li>
                         </ul>
                     </div>
@@ -334,7 +355,7 @@
                 </div>
                 <div class="flex flex-col justify-center items-center p-8 mt-12 text-center rounded-lg border backdrop-blur-md animate-scroll register-form bg-white/10 border-white/20" id="stay-updated-container">
                     <h3 class="mb-4 text-2xl font-semibold text-ice-blue-100" data-en="Register Now" data-fr="S'inscrire maintenant">Register Now</h3>
-                    <p class="mb-6 text-ice-blue-100" data-en="Register on ThePointOfSale to save your spot!" data-fr="Réserver votre place sur LePointDeVente!">Register on ThePointOfSale to save your spot!</p>
+                    <p class="mb-6 text-ice-blue-100" data-en="Save your spot on LePointDeVente!" data-fr="Réserve ta place sur LePointDeVente!">Save your spot on LePointDeVente!</p>
                     <!-- Form link button -->
                     <a 
                         href="register.html" 
@@ -383,9 +404,9 @@
                     <faq-item
                         class="animate-scroll"
                         question-en="I don't know how to code! What should I do?"
-                        question-fr="Qu'est-ce-que je fais si je sais pas comment coder</strong>?"
+                        question-fr="Qu'est-ce que je fais si je ne sais pas coder?"
                         answer-en="Not a problem at all! We want you to learn, so we've got exclusive challenges and prizes for beginners and even some for those who already know a bit about programming."
-                        answer-fr="Aucun problème ! On veut te donner un environnment où tu peux apprendre. C'est pourquoi nous avons des défis et des prix exclusifs pour les débutants, et même pour ceux qui connaissent déjà un peu la programmation!">
+                        answer-fr="Aucun problème! On veut te donner un environnement où tu peux apprendre. C'est pourquoi nous avons des défis et des prix exclusifs pour les débutants, et même pour ceux qui connaissent déjà un peu la programmation!">
                     </faq-item>
                     <faq-item
                         class="animate-scroll"
@@ -406,21 +427,21 @@
                         question-en="Where is BrébeufHx taking place?" 
                         question-fr="Où se déroule BrébeufHx?"
                         answer-en="In person at Jean-de-Brébeuf College, at the following address: 3200, Chemin de la Côte-Sainte-Catherine Montreal, Quebec, H3T 1C1, Canada. It'll be awesome!"
-                        answer-fr="En présentiel au Collège Jean-de-Brébeuf, à l'addresse suivante: 3200, Chemin de la Côte-Sainte-Catherine Montreal, Quebec, H3T 1C1, Canada. Ça va être génial!">
+                        answer-fr="En présentiel au Collège Jean-de-Brébeuf, à l'adresse suivante : 3200, chemin de la Côte-Sainte-Catherine, Montréal (Québec), H3T 1C1, Canada. Ça va être génial!">
                     </faq-item>
                     <faq-item
                         class="animate-scroll"
                         question-en="What are the prizes?" 
                         question-fr="Quels sont les prix offerts?"
                         answer-en="Mechanical keyboards, monitors, AirPods, other headphones, and software have all been given to the winners of our previous editions. We'll be announcing the specific prizes in our newsletter!"
-                        answer-fr="Des claviers méchaniques, des écrans, des AirPods, d'autres écouteurs et des logiciels ont toutes été offerts au gagnant des éditions précedentes. Nous allons bientôt annoncer les prix spécifiques sur notre newsletter!">
+                        answer-fr="Des claviers mécaniques, des écrans, des AirPods, d'autres écouteurs et des logiciels ont tous été offerts aux gagnants des éditions précédentes. Nous allons bientôt annoncer les prix spécifiques sur notre newsletter!">
                     </faq-item>
                     <faq-item
                         class="animate-scroll"
                         question-en="How much does it cost?" 
-                        question-fr="Ça coute combien m'inscrire?"
+                        question-fr="Ça coûte combien pour m'inscrire?"
                         answer-en="Nothing! BrébeufHx is free to attend and participate, thanks to our sponsors, and will stay that way for years to come!"
-                        answer-fr="Ça te coute rien! BrébeufHx est un évènement gratuit et le restera pour des années à venir, graçe à nos commanditaires!">
+                        answer-fr="Ça ne te coûte rien! BrébeufHx est un événement gratuit et le restera pour des années à venir, grâce à nos commanditaires!">
                     </faq-item>
                     <faq-item
                         class="animate-scroll"
@@ -441,14 +462,14 @@
                         question-en="Can I participate with a team?"
                         question-fr="Est-ce que c'est individuel ou en équipe?"
                         answer-en="You can work alone or in teams of up to 4 people. You can find teammates once registration opens in our Discord server, or in person through an ice breaking activity!"
-                        answer-fr="Tu peux travailler seul ou en équipes de jusqu'à 4 personnes. Tu peux trouver des coéquipiers, une fois l'inscription ouverte, sur notre serveur Discord, ou en personne avec une activitée brise-glace!">
+                        answer-fr="Tu peux travailler seul ou en équipes de jusqu'à 4 personnes. Tu peux trouver des coéquipiers, une fois l'inscription ouverte, sur notre serveur Discord, ou en personne avec une activité brise-glace!">
                     </faq-item>
                     <faq-item
                         class="animate-scroll"
                         question-en="And what if I don't have an idea?"
                         question-fr="Et si j'ai pas d'idées de projets?"
                         answer-en="Don't worry! A lot of participants come up with an idea on the spot, as they talk to mentors or after their first workshop. We'll also have icebreaker activities so that you can both find your team and an idea. Otherwise, we'll also open up a Capture-The-Flag track this year for people who are more interested in breaking into things. Stay tuned through our newsletter!"
-                        answer-fr="Ce n'est pas un problème ! Beaucoup de nos participants trouvent une idée sur place, en parlant avec des mentors ou durant leur premier atelier. Nous proposerons également des activités brise-glace pour te permettre de trouver ton équipe et/ou une idée. Par ailleurs, nous ouvrirons cette année un « Capture-The-Flag » pour les personnes qui préfèrent de briser des logiciels. Reste à l'afflut en t'abonnant à notre newsletter !">
+                        answer-fr="Ce n'est pas un problème! Beaucoup de nos participants trouvent une idée sur place, en parlant avec des mentors ou durant leur premier atelier. Nous proposerons également des activités brise-glace pour te permettre de trouver ton équipe et/ou une idée. Par ailleurs, nous ouvrirons cette année un « Capture-The-Flag » pour les personnes qui préfèrent de briser des logiciels. Reste à l'afflut en t'abonnant à notre newsletter !">
                     </faq-item>
                     <faq-item
                         class="animate-scroll"
@@ -520,6 +541,7 @@
         <script src="lib/snowflakes.js" type="module" defer></script>
         <script src="lib/animateOnScroll.js" type="module" defer></script>
         <script src="lib/i18n.js" type="module" defer></script>
+        <script src="lib/countdown.js" type="module" defer></script>
         <script src="components/FAQItem.js" type="module" defer></script>
         <script src="components/FeatureCard.js" type="module"></script>
         <script src="components/StatsCard.js" type="module" defer></script>

@@ -65,6 +65,7 @@ document.querySelector('#lang-btn').addEventListener('click', switchLanguage);
 
 // Listen for language changes
 document.addEventListener('languageChanged', (e) => {
+    if (!e.detail?.language) return; // switchLanguage() a déjà tout mis à jour
     document.documentElement.lang = e.detail.language;
     updateTextLanguage();
 });
