@@ -19,7 +19,7 @@
     body.unshift(h); if (eat) { pts.textContent = +pts.textContent + 1; drop(); } else body.pop();
     draw();
   };
-  const start = () => { stop(); reset(); pts.textContent = 0; draw(); timer = setInterval(step, 135); cv.focus({ preventScroll: true }); };
+  const start = () => { stop(); reset(); pts.textContent = 0; draw(); timer = setInterval(step, 230); cv.focus({ preventScroll: true }); };
   const turn = (a, b) => { const l = next[next.length - 1] || dir; if (next.length < 2 && l[0] !== -a && l[1] !== -b && !(l[0] === a && l[1] === b)) next.push([a, b]); };
   play.addEventListener('click', start);
   cv.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d && timer) { e.preventDefault(); turn(...d); } else if (e.key === 'Enter') start(); });
