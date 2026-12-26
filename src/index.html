@@ -1,560 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-        <!-- Metadata -->
-        <title>BrébeufHx 10.0</title>
-        <meta name="description" content="BrebeufHx is a free pre-university hackathon for everyone, from advanced programmers to those who want to learn, improve their coding skills or participate in fun activities." />
-        <link rel="icon" sizes="16x16 24x24 32x32 48x48 64x64 72x72 96x96 128x128" href="./assets/favicon.ico" type="image/x-icon" />
-        <!-- https://developer.x.com/en/docs/x-for-websites/cards/overview/markup -->
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="og:title" content="BrébeufHx 10.0" />
-        <meta name="og:description" content="BrebeufHx is a free pre-university hackathon for everyone, from advanced programmers to those who want to learn, improve their coding skills or participate in fun activities." />
-        <meta name="og:image" content="./assets/social-banner.webp" />
-        <meta name="og:image:alt" content="A picture taken from outside the Old Chapel at Jean-de-Brébeuf College. The sides of the doors, wide open, are visible from the sides, and inside is present the usual hubbub seen at a Hackathon, with mentors and participants in frame either sitting or moving around. The logo of BrébeufHx, a white vector brain, is present on top of the word BREBEUFHX in a futuristic round font. The entire image is tinted with a cyan-like color." />
-
-        <!-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload https://macarthur.me/posts/effective-preloading/ -->
-        <link rel="preload" href="assets/photos/IMG_3479.webp" as="image" type="image/webp" fetchpriority="high" />
-        <link rel="preloadmodule" href="components/BaseComponent.js" as="script" type="text/javascript" />
-        <link rel="stylesheet" href="tailwind.css" blocking="render" />
-        <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eea36c434e124dfab885e1ddd0b94bf0"}'></script><!-- End Cloudflare Web Analytics -->
-    </head>
-    <body class="bg-gray-50">
-        <!-- Navbar -->
-        <nav id="navbar" class="fixed top-0 z-50 py-4 w-full transition-all duration-300">
-            <div class="flex justify-between items-center px-5 mx-auto max-w-6xl">
-                <div id="logo" class="text-xl md:text-2xl font-extrabold text-white">
-                    ❄️ Brébeuf<span id="hx" class="text-transparent bg-clip-text bg-gradient-to-r from-ice-blue-100 to-ice-blue-200">Hx</span>
-                </div>
-                <ul id="nav-menu" class="hidden space-x-8 md:flex">
-                    <li><a href="#home" class="text-base font-medium text-gray-200 transition-colors hover:text-white" data-en="Home" data-fr="Accueil" aria-label="Navigate to hero section">Home</a></li>
-                    <li><a href="#about" class="text-base font-medium text-gray-200 transition-colors hover:text-white" data-en="About" data-fr="À propos" aria-label="Navigate to about section">About</a></li>
-                    <li><a href="#sponsors" class="text-base font-medium text-gray-200 transition-colors hover:text-white" data-en="Sponsors" data-fr="Partenaires" aria-label="Navigate to partners section">Sponsors</a></li>
-                    <li><a href="#faq" class="text-base font-medium text-gray-200 transition-colors hover:text-white" data-en="FAQ" data-fr="FAQ" aria-label="Navigate to FAQ section">FAQ</a></li>
-                    <li><a href="#register" class="text-base font-medium text-gray-200 transition-colors hover:text-white" data-en="Register" data-fr="M'inscrire" aria-label="Navigate to sign up section">Register</a></li>
-                    <!-- Don't forget to update the footer! -->
-                </ul>
-                <button id="lang-btn" class="px-4 py-2 ml-8 md:mr-28 text-sm font-semibold bg-white rounded-lg transition-all text-ice-blue-500" data-fr="EN" data-en="FR">FR</button>
-                <div id="hamburger" class="flex flex-col cursor-pointer md:hidden">
-                    <span class="mb-1 w-6 h-0.5 bg-white transition-all"></span>
-                    <span class="mb-1 w-6 h-0.5 bg-white transition-all"></span>
-                    <span class="w-6 h-0.5 bg-white transition-all"></span>
-                </div>
-                <a id="mlh-trust-badge" class="block max-w-24 absolute right-[50%] translate-x-[50%] md:right-12 md:translate-none top-0 h-0 w-[10%] z-10" href="https://mlh.io/na?utm_source=na-hackathon&utm_medium=TrustBadge&utm_campaign=2027-season&utm_content=white" target="_blank" rel="noopener">
-                    <img src="https://s3.amazonaws.com/logged-assets/trust-badge/2027/mlh-trust-badge-2027-white.svg" alt="Major League Hacking 2027 Hackathon Season" class="w-full" />
-                </a>
-            </div>
-        </nav>
-
-        <!-- Hero Section -->
-        <section id="home" class="flex overflow-hidden relative flex-col justify-center items-center min-h-screen bg-gradient-to-br from-ice-blue-400 via-ice-blue-500 to-ice-blue-700">
-            <div class="absolute top-0 bottom-0 w-full h-full opacity-75 bg-[url(assets/photos/IMG_3479.webp)] bg-center bg-cover"></div>
-            <!-- Snow Background -->
-            <div id="snowflakes" class="absolute inset-0">
-                <div class="absolute text-2xl text-white opacity-0 snowflake animate-snowfall" style="left: 10%; animation-delay: 0s; animation-duration: 8s;">❄</div>
-                <div class="absolute text-2xl text-white opacity-0 snowflake animate-snowfall" style="left: 20%; animation-delay: 1s; animation-duration: 12s;">❅</div>
-                <div class="absolute text-2xl text-white opacity-0 snowflake animate-snowfall" style="left: 30%; animation-delay: 2s; animation-duration: 10s;">❆</div>
-                <div class="absolute text-2xl text-white opacity-0 snowflake animate-snowfall" style="left: 40%; animation-delay: 3s; animation-duration: 9s;">❄</div>
-                <div class="absolute text-2xl text-white opacity-0 snowflake animate-snowfall" style="left: 50%; animation-delay: 4s; animation-duration: 11s;">❅</div>
-                <div class="absolute text-2xl text-white opacity-0 snowflake animate-snowfall" style="left: 60%; animation-delay: 5s; animation-duration: 8s;">❆</div>
-                <div class="absolute text-2xl text-white opacity-0 snowflake animate-snowfall" style="left: 70%; animation-delay: 6s; animation-duration: 12s;">❄</div>
-                <div class="absolute text-2xl text-white opacity-0 snowflake animate-snowfall" style="left: 80%; animation-delay: 7s; animation-duration: 10s;">❅</div>
-                <div class="absolute text-2xl text-white opacity-0 snowflake animate-snowfall" style="left: 90%; animation-delay: 8s; animation-duration: 9s;">❆</div>
-                <div class="absolute text-2xl text-white opacity-0 snowflake animate-snowfall" style="left: 95%; animation-delay: 9s; animation-duration: 11s;">❄</div>
-            </div>
-            
-            <!-- Ice Crystals -->
-            <div id="ice-crystals" class="absolute inset-0">
-                <div class="absolute text-3xl opacity-0 crystal" style="top: 20%; left: 15%; animation-delay: 0s;">🧊</div>
-                <div class="absolute text-3xl opacity-0 crystal" style="top: 60%; left: 85%; animation-delay: 3s;">💎</div>
-                <div class="absolute text-3xl opacity-0 crystal" style="top: 80%; left: 25%; animation-delay: 6s;">🧊</div>
-                <div class="absolute text-3xl opacity-0 crystal" style="top: 30%; left: 75%; animation-delay: 9s;">💎</div>
-            </div>
-
-            <div class="relative z-10 px-5 py-6 my-auto max-w-4xl text-center text-white">
-                <p class="mt-10 mb-2 text-base font-semibold tracking-wide drop-shadow-md md:mt-0 md:text-xl" data-en="10th edition · January 8–9, 2027" data-fr="10e édition · 8 et 9 janvier 2027">10th edition · January 8–9, 2027</p>
-                <h1 class="text-7xl font-extrabold leading-tight drop-shadow-lg md:text-8xl" data-en="BrébeufHx 10.0" data-fr="BrébeufHx 10.0">BrébeufHx 10.0</h1>
-                <h2 class="mb-4 text-4xl font-bold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-white drop-shadow-lg md:text-5xl to-ice-blue-100" data-en="pre-university hackathon" data-fr="hackathon pré-universitaire">pre-university hackathon</h2>
-                <p class="mb-8 text-xl opacity-90 drop-shadow-md" data-en="24 hours of coding, creating, and connecting. Build solutions that could change the world." data-fr="24 heures de programmation, de création et de tissage de liens. Construis des solutions qui pourraient changer le monde.">
-                    24 hours of coding, creating, and connecting. Build solutions that could change the world.
-                </p>
-                <div class="flex flex-col gap-2 justify-center sm:flex-row">
-                    <a href="#register" class="flex justify-center items-center px-8 py-3 text-lg font-semibold bg-gradient-to-r from-white rounded-full shadow-lg transition-all transform to-ice-blue-100 text-ice-blue-700 hover:shadow-xl hover:-translate-y-1" data-en="❄️ Register" data-fr="❄️ S'inscrire">❄️ Register</a>
-                    <a href="https://brebeufhackathon.com/discord" class="flex justify-center items-center px-8 py-3 text-lg font-semibold bg-transparent rounded-full border-2 border-white transition-all transform text-white hover:shadow-xl hover:-translate-y-1" data-en="Discord server" data-fr="Serveur Discord">Discord server</a>
-                    <!-- Liens de la 9e édition : remettre quand le Devpost et le HackerRank de la 10e seront créés
-                    <a href="https://brebeufhx-9-0.devpost.com" class="flex justify-center items-center px-8 py-3 text-lg font-semibold bg-transparent rounded-full border-2 border-white transition-all transform text-white hover:shadow-xl hover:-translate-y-1" data-en="Advanced challenge" data-fr="Défi avancé">Devpost</a>
-                    <a href="https://www.hackerrank.com/brebeufhx-1759027297" class="flex justify-center items-center px-8 py-3 text-lg font-semibold bg-transparent rounded-full border-2 border-white transition-all transform text-white hover:shadow-xl hover:-translate-y-1" data-en="Beginner challenges" data-fr="Défis débutant">HackerRank</a>
-                    -->
-                    <!-- <form class="flex flex-col gap-4 justify-center items-center sm:flex-row" action="https://docs.google.com/forms/d/e/1FAIpQLSeiKzwMFyy_dV9_eAJRLj663ViiB0F08ny8sGnuDjfblZWHwg/formResponse" method="GET" target="_blank" onsubmit="return resetAfterSubmit(event);">
-                        <! -- Update if we ever change the form -- >
-                        <input type="hidden" name="submit" value="Submit">
-                        <input type="hidden" name="usp" value="pp_url">
-                        <input type="email"  name="entry.1548815878" placeholder="Enter your email" data-en-placeholder="Enter your email" data-fr-placeholder="Ton courriel" class="px-6 py-3 text-lg text-white rounded-lg border-2 border-white backdrop-blur-sm transition-all bg-white/10 placeholder-white/70 focus:outline-none focus:border-ice-blue-200">
-                        <input type="hidden" name="entry.1287066897" value=""> <! -- First name -- >
-                        <input type="hidden" name="entry.854837853" value="English">
-                        <input type="hidden" name="entry.1307065638" value="__other_option__">
-                        <input type="hidden" name="entry.1307065638.other_option_response" value="frontpage hero: brebeufhackathon.com newsletter field">
-                        <button type="submit" class="flex justify-center items-center px-4 py-3 text-lg font-semibold bg-gradient-to-r from-white rounded-lg shadow-lg transition-all transform to-ice-blue-100 text-ice-blue-700 hover:shadow-xl hover:translate-x-1" data-en="Submit →" data-fr="M'abonner →">Submit →</button>
-                    </form> -->
-                </div>
-                <div id="countdown" class="flex gap-3 justify-center items-start mt-10 drop-shadow-md md:gap-5">
-                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
-                        <span id="cd-days" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
-                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="days" data-fr="jours">days</span>
-                    </div>
-                    <span class="text-4xl font-bold opacity-60 md:text-5xl">:</span>
-                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
-                        <span id="cd-hours" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
-                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="hours" data-fr="heures">hours</span>
-                    </div>
-                    <span class="text-4xl font-bold opacity-60 md:text-5xl">:</span>
-                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
-                        <span id="cd-minutes" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
-                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="minutes" data-fr="minutes">minutes</span>
-                    </div>
-                    <span class="text-4xl font-bold opacity-60 md:text-5xl">:</span>
-                    <div class="flex flex-col items-center min-w-[3.5rem] md:min-w-[5rem]">
-                        <span id="cd-seconds" class="text-5xl font-bold tabular-nums md:text-6xl">00</span>
-                        <span class="mt-1 text-xs font-medium tracking-widest uppercase opacity-80 md:text-sm" data-en="seconds" data-fr="secondes">seconds</span>
-                    </div>
-                </div>
-                <!-- <p class="mx-auto mt-4 text-sm text-white/80" data-en="We'll notify you when registration opens and share exclusive updates!" data-fr="On te notifiera quand les inscriptions ouvrent et on te partagera des mises à jour exclusives!">We'll notify you when registration opens and share exclusive updates!</p> -->
-            </div>
-            <div class="absolute right-0 bottom-0 left-0 h-16 bg-white icicle" style="clip-path: polygon(0 100%, 0 90%, 15% 60%, 30% 75%, 45% 40%, 60% 83%, 75% 50%, 90% 70%, 100% 30%, 100% 100%, 0 100%)"></div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="overflow-hidden relative py-20 bg-gradient-to-b from-white to-ice-blue-300">
-            <div class="relative z-10 px-5 mx-auto max-w-6xl">
-                <div class="mb-20 text-center">
-                    <h2 class="mb-6 text-5xl font-bold text-gray-800 drop-shadow-sm animate-scroll" data-en="About BrébeufHx" data-fr="À propos de BrébeufHx">About BrébeufHx</h2>
-                    <p class="mx-auto max-w-3xl text-xl leading-relaxed text-gray-600 animate-scroll" data-en="A 24-hour hackathon for Quebec high school and CÉGEP students" data-fr="Un hackathon de 24 heures pour les étudiants du secondaire et du CÉGEP du Québec">A 24-hour hackathon for Quebec high school and CÉGEP students</p>
-                </div>
-                <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
-                    <feature-card
-                        class="transition-all duration-300 transform animate-scroll"
-                        title-en="Build Amazing Projects" 
-                        title-fr="Construis des Projets Incroyables"
-                        description-en="Work on innovative projects that solve real-world problems"
-                        description-fr="Travaille sur des projets innovants qui résolvent des problèmes réels">
-                    </feature-card>
-                    <feature-card
-                        class="transition-all duration-300 transform animate-scroll"
-                        title-en="Learn from Experts" 
-                        title-fr="Apprends des Experts"
-                        description-en="Get mentored by industry professionals and experienced developers"
-                        description-fr="Fais-toi mentorer par des professionnels de l'industrie et des développeurs d'expérience">
-                    </feature-card>
-                    <feature-card
-                        class="transition-all duration-300 transform animate-scroll"
-                        title-en="Win Prizes" 
-                        title-fr="Gagne des Prix"
-                        description-en="Compete for amazing prizes and recognition in the Montreal tech community"
-                        description-fr="Cours la chance de gagner des prix incroyables et d'obtenir de la reconnaissance dans la communauté tech de Montréal">
-                    </feature-card>
-                </div>
-                <!-- image carrousel here -->
-            </div>
-        </section>
-
-        <!-- Stats Section -->
-        <section class="overflow-hidden relative py-20 bg-ice-blue-600">
-            <div class="absolute top-0 right-0 left-0 z-10 h-16 bg-ice-blue-300 icicle" style="clip-path: polygon(0 0, 10% 100%, 25% 20%, 40% 100%, 55% 30%, 70% 100%, 85% 40%, 100% 100%, 100% 0)"></div>
-            <div class="relative z-20 px-5 mx-auto max-w-6xl text-white">
-                <h2 class="my-8 text-5xl font-bold text-center drop-shadow-lg animate-scroll" data-en="Last year, we had..." data-fr="L'année dernière, on avait...">Last year, we had...</h2>
-                <p class="mx-auto mb-16 max-w-2xl text-xl text-center opacity-90 animate-scroll" data-en="An incredible weekend of innovation and collaboration" data-fr="Un weekend incroyable d'innovation et de collaboration">An incredible weekend of innovation and collaboration</p>
-                <div class="grid grid-cols-1 gap-8 text-center md:grid-cols-3">
-                    <stats-card class="animate-scroll" number="8" label-en="activities & workshops" label-fr="activités & ateliers"></stats-card>
-                    <stats-card class="animate-scroll" number="180+" label-en="participants" label-fr="participants"></stats-card>
-                    <stats-card class="animate-scroll" number="9" label-en="schools" label-fr="écoles"></stats-card>
-                    <stats-card class="animate-scroll" number="2" label-en="tracks" label-fr="cheminements"></stats-card>
-                    <stats-card class="animate-scroll" number="22" label-en="beginner winners" label-fr="gagnants débutants"></stats-card>
-                    <stats-card class="animate-scroll" number="18" label-en="projects submitted" label-fr="projets soumis"></stats-card>
-                </div>
-            </div>
-            <div class="absolute right-0 left-0 -bottom-1 z-10 h-16 icicle bg-ice-blue-300" style="clip-path: polygon(0 100%, 0 80%, 20% 30%, 40% 80%, 60% 20%, 80% 80%, 100% 80%, 100% 100%, 0 100%)"></div>
-        </section>
-
-        <section id="schedule" class="py-24 bg-white">
-            <div class="px-5 mx-auto max-w-4xl">
-                <div class="mb-16 text-center">
-                    <h2 class="mb-4 text-4xl font-bold text-gray-800 animate-scroll" data-en="Event Schedule ⏰" data-fr="Horaire de l'événement ⏰">Event Schedule</h2>
-                    <p class="text-xl text-gray-600" data-en="24 hours of coding, learning, and fun" data-fr="24 heures de programmation, d'apprentissage et de plaisir">24 hours of coding, learning, and fun</p>
-                </div>
-                <div class="relative pt-[75%]">
-                    <iframe title="Event Schedule Calendar" class="absolute inset-0 w-full h-full" src="https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=America%2FToronto&showPrint=0&showCalendars=0&showTabs=0&mode=WEEK&title=Br%C3%A9beufHx%2010.0%20Horaire%20%2F%20Schedule&showNav=0&src=NTZkZjc0NjQxYmVjYjM5NGViZGFkNjYyODY3OWI0MmI0OWE4YThjYjgyMmM5Njg3MjdiYmJjZmUxN2VjNTY1OEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23d50000" style="border-width:0" scrolling="no"></iframe>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sponsors & Partners Section -->
-        <section id="orgs" class="overflow-hidden relative py-20 bg-gradient-to-b from-ice-blue-300 via-ice-blue-100 to-ice-blue-300">
-            <div id="sponsors" class="relative z-10 px-5 mx-auto max-w-6xl">
-                <div class="mb-16 text-center">
-                    <h2 class="mb-4 text-5xl font-bold  text-gray-800 drop-shadow-sm animate-scroll" data-en="Our Sponsors" data-fr="Nos commanditaires">Our Sponsors</h2>
-                    <p class="mx-auto max-w-3xl text-xl text-ice-blue-800 animate-scroll" data-en="BrébeufHx is proud to be supported by these amazing organizations and wouldn't be possible without their help." data-fr="BrébeufHx est fier d'être soutenu par ces organisations incroyables et n'aurait pas été possible sans leur aide.">BrébeufHx is proud to be supported by these amazing organizations and wouldn't be possible without their help.</p>
-                </div>
-                <div class="space-y-12">
-                    <div class="grid grid-cols-1 place-items-center gap-8 items-center animate-scroll md:grid-cols-1 overflow-hidden md:start">
-                        <!-- update md:grid-cols-2 to match amount of sponsors in this section -->
-                        <div class="flex justify-center items-center w-64 h-64 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain h-auto w-64" src="assets/sponsors/lacoop.webp" alt="La COOP" loading="lazy" />
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 place-items-center gap-8 items-center animate-scroll md:grid-cols-2 overflow-hidden md:start">
-                        <!-- <div class="flex justify-center items-center w-40 h-40 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg" data-en="Your logo here" data-fr="Votre logo ici">Your logo here</div> -->
-                        <div class="flex justify-center items-center w-60 h-40 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain h-40 w-auto" src="assets/sponsors/inlibro.png" alt="inLibro" loading="lazy" />
-                        </div>
-                        <div class="flex justify-center items-center w-60 h-40 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain h-40 w-auto" src="assets/sponsors/ovhcloud.png" alt="OVHcloud" loading="lazy" />
-                        </div>
-                        <div class="flex justify-center items-center w-60 h-40 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain h-40 w-auto" src="assets/sponsors/morganstanley.webp" alt="Morgan Stanley" loading="lazy" />
-                        </div>
-                        <div class="flex justify-center items-center w-60 h-40 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain h-40 w-auto" src="assets/sponsors/frv.webp" alt="Front Row Ventures" loading="lazy" />
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-3 place-items-center gap-4 md:gap-8 items-center animate-scroll md:grid-cols-5 overflow-hidden">
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain w-24 h-auto" src="assets/sponsors/dominos.png" alt="Pizza Domino's" loading="lazy" />
-                        </div>
-                        <div class="flex justify-center items-center w-42 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <a href="https://www.antidote.info/" rel="nofollow sponsored">
-                                <img class="object-contain w-auto h-24" src="assets/sponsors/druide.png" alt="Druide" loading="lazy" />
-                            </a>
-                        </div>
-                        <div class="flex justify-center items-center w-42 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain w-auto h-24" src="assets/sponsors/asso.png" alt="Association des Parents de Brébeuf" loading="lazy" />
-                        </div>
-                        <!-- <div class="flex justify-center items-center w-42 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain w-auto h-24" src="assets/sponsors/laitqc.png" alt="Producteurs de Lait de l'Outaouais" loading="lazy" />
-                        </div> -->
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain w-24 h-auto" src="assets/sponsors/ageb.png" alt="AGEB" loading="lazy" />
-                        </div>
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <a href="https://nordvpn.com/hackathons" rel="nofollow sponsored">
-                                <img class="object-contain w-24 h-auto" src="assets/sponsors/nord.png" alt="NordVPN" loading="lazy" />
-                            </a>
-                        </div>
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <a href="https://incogni.com/" rel="nofollow sponsored">
-                                <img class="object-contain w-24 h-auto" src="assets/sponsors/incogni_black.png" alt="incogni" loading="lazy" />
-                            </a>
-                        </div>
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <a href="https://nordpass.com/" rel="nofollow sponsored">
-                                <img class="object-contain w-24 h-auto" src="assets/sponsors/nordpass.png" alt="NordPass" loading="lazy" />
-                            </a>
-                        </div>
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <a href="https://saily.com/" rel="nofollow sponsored">
-                                <img class="object-contain w-24 h-auto" src="assets/sponsors/saily.png" alt="Saily" loading="lazy" />
-                            </a>
-                        </div>
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <a href="https://nordprotect.com/" rel="nofollow sponsored">
-                                <img class="object-contain w-24 h-auto" src="assets/sponsors/nordprotect.png" alt="NordProtect" loading="lazy" />
-                            </a>
-                        </div>
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <a href="https://nexos.ai" rel="nofollow sponsored">
-                                <img class="object-contain w-24 h-auto" src="assets/sponsors/nexos-ai.png" alt="nexos.ai" loading="lazy" />
-                            </a>
-                        </div>
-                        <!-- <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain w-24 h-auto" src="assets/sponsors/cse-cst.png" alt="CSE-CST Canada" loading="lazy" />
-                        </div> -->
-                        <div class="flex justify-center items-center w-42 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain w-auto h-24" src="assets/sponsors/quebecscience.png" alt="Quebec Science" loading="lazy" />
-                        </div>
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <a href="https://mlh.link/purebuttons" rel="nofollow sponsored">
-                                <img class="object-contain w-24 h-auto" src="assets/sponsors/purebuttons.png" alt="Pure Buttons" loading="lazy" />
-                            </a>
-                        </div>
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <a href="https://offscriptstore.com" rel="nofollow sponsored">
-                                <img class="object-contain w-24 h-auto" src="assets/sponsors/offscript.webp" alt="Off Script" loading="lazy" />
-                            </a>
-                        </div>
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain w-24 h-auto" src="assets/sponsors/alamine.webp" alt="Restaurant et Boulangerie Al-Amine" loading="lazy" />
-                        </div>
-                        <div class="flex justify-center items-center w-28 h-28 p-2 shadow-md mb-2 overflow-hidden bg-ice-blue-100 rounded-lg">
-                            <img class="object-contain w-24 h-auto" src="assets/sponsors/sandwicherieviet.webp" alt="Sandwicherie Viet" loading="lazy" />
-                        </div>
-                    </div>
-                    <div class="mx-auto flex flex-col justify-left items-center">
-                        <h3 class="text-2xl font-bold text-ice-blue-700 mb-4 text-center" data-en="Want to place your brand where tomorrow's innovators are born?" data-fr="Vous voulez mettre votre marque là où naissent les innovateurs de demain?">Want to place your brand where tomorrow's innovators are born?</h3>
-                        <div class="flex flex-row gap-4">
-                            <a href="mailto:sponsors@brebeufhackathon.com" class="px-6 py-2 text-lg font-semibold bg-ice-blue-50 rounded-lg shadow-md transition-all transform text-ice-blue-700 hover:shadow-lg hover:-translate-y-0.5" data-en="Become a sponsor" data-fr="Devenez un commanditaire">Become a sponsor</a>
-                            <a href="/assets/sponsors/prospectus_english.pdf" id="prospectus" class="px-6 py-2 text-lg font-semibold bg-ice-blue-50 rounded-lg shadow-md transition-all transform text-ice-blue-700 hover:shadow-lg hover:-translate-y-0.5" data-en="See prospectus" data-fr="Consultez notre prospectus">See prospectus</a>    
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="partners" class="relative z-10 mt-8 px-5 mx-auto max-w-6xl">
-                <div class="my-16 text-center">
-                    <h2 class="mb-4 text-5xl font-bold  text-gray-800 drop-shadow-sm animate-scroll" data-en="Our Partners" data-fr="Nos partenaires">Our Partners</h2>
-                    <p class="mx-auto max-w-3xl text-xl text-ice-blue-800 animate-scroll" data-en="We're proud to work with these amazing organizations." data-fr="On est fiers de travailler avec ces organisations.">We're proud to work with these amazing organizations.</p>
-                </div>
-                <div class="space-y-12">
-                    <div class="flex flex-row justify-center place-items-center gap-8 animate-scroll overflow-hidden md:start">
-                        <a href="https://mlh.io/?utm_source=brebeufhackathon.com">
-                            <div class="flex justify-center items-center w-56 h-56 shadow-md mb-2 p-4 overflow-hidden bg-ice-blue-100 rounded-lg">
-                                <img class="object-contain w-48 h-auto" src="assets/partners/mlh-logo-color.webp" alt="Major League Hacking" loading="lazy" />
-                            </div>
-                        </a>
-                        <a href="https://www.marihacks.com/?utm_source=brebeufhackathon.com">
-                            <div class="flex justify-center items-center w-56 h-56 shadow-md mb-2 p-4 overflow-hidden bg-ice-blue-100 rounded-lg">
-                                <img class="object-contain w-48 h-auto" src="assets/partners/marihacks.webp" alt="MariHacks" loading="lazy" />
-                            </div>
-                        </a>
-                        <a href="https://tailed.ca/?utm_source=brebeufhackathon.com" rel="nofollow sponsored">
-                            <div class="flex justify-center items-center w-56 h-56 shadow-md mb-2 p-4 overflow-hidden bg-ice-blue-100 rounded-lg">
-                                <img class="object-contain w-48 h-auto" src="assets/partners/tailed.png" alt="Tail'ed Community" loading="lazy" />
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <!-- Bring back with Schedule section -->
-            <!-- <div class="absolute right-0 bottom-0 left-0 h-16 bg-white icicle" style="clip-path: polygon(0 0, 20% 80%, 40% 20%, 60% 80%, 80% 20%, 100% 80%, 100% 100%, 0 100%)"></div> -->
-        </section>
-
-        <!-- Register Section -->
-        <section id="register" class="relative py-20 text-white bg-ice-blue-600">
-            <!-- Change bg back to bg-white with Schedule section -->
-            <div class="absolute top-0 right-0 left-0 z-10 h-20 icicle bg-ice-blue-300" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 80% 60%, 60% 100%, 40% 40%, 20% 100%, 0 60%)"></div>
-            <div class="relative z-20 px-5 mx-auto max-w-6xl">
-                <h2 class="my-16 text-5xl font-bold text-center drop-shadow-lg animate-scroll" data-en="Ready to join? ❄️" data-fr="Prêt à participer? ❄️">Ready to Join? ❄️</h2>
-                <div class="grid gap-12 register-content md:grid-cols-2">
-                    <div class="flex flex-col justify-start items-start p-8 rounded-lg border backdrop-blur-md animate-scroll bg-white/10 border-white/20">
-                        <h3 class="mb-4 text-2xl font-bold text-white" data-en="Who can participate?" data-fr="Qui peut participer?">Who can participate?</h3>
-                        <ul class="space-y-2 list-disc list-inside">
-                            <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="High school students (Secondary 1-5)" data-fr="Étudiants du secondaire (Secondaire 1-5)">High school students (Secondary 1-5)</span></li>
-                            <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="CÉGEP students" data-fr="Étudiants du CÉGEP">CÉGEP students</span></li>
-                            <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="All skill levels welcome!" data-fr="Tous les niveaux de compétence sont les bienvenus!">All skill levels welcome!</span></li>
-                            <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="No coding experience required" data-fr="Aucune expérience en programmation requise">No coding experience required</span></li>
-                        </ul>
-                    </div>
-                    <div class="flex flex-col justify-start items-start p-8 rounded-lg border backdrop-blur-md animate-scroll bg-white/10 border-white/20">
-                        <h3 class="mb-4 text-2xl font-bold text-white" data-en="What you'll get:" data-fr="Ce que tu obtiendras :">What you'll get:</h3>
-                        <ul class="space-y-2 list-disc list-inside">
-                            <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="Free food & snacks" data-fr="Nourriture et collations gratuites">Free food & snacks</span></li>
-                            <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="Workshops & mentorship" data-fr="Ateliers et mentorat">Workshops & mentorship</span></li>
-                            <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="Amazing prizes" data-fr="Prix incroyables">Amazing prizes</span></li>
-                            <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="Networking opportunities" data-fr="Opportunités de réseautage">Networking opportunities</span></li>
-                            <li class="text-ice-blue-300"><span class="text-lg text-ice-blue-100" data-en="Memories that last a lifetime" data-fr="Des souvenirs qui durent toute une vie">Memories that last a lifetime</span></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="flex flex-col justify-center items-center p-8 mt-12 text-center rounded-lg border backdrop-blur-md animate-scroll register-form bg-white/10 border-white/20" id="stay-updated-container">
-                    <h3 class="mb-4 text-2xl font-semibold text-ice-blue-100" data-en="Register Now" data-fr="S'inscrire maintenant">Register Now</h3>
-                    <p class="mb-6 text-ice-blue-100" data-en="Save your spot on LePointDeVente!" data-fr="Réserve ta place sur LePointDeVente!">Save your spot on LePointDeVente!</p>
-                    <!-- Form link button -->
-                    <a 
-                        href="register.html" 
-                        target="_blank" 
-                        rel="noopener"
-                        class="inline-block px-8 py-3 text-lg font-semibold bg-gradient-to-r from-white rounded-full shadow-lg transition-all transform w-fit to-ice-blue-100 text-ice-blue-700 hover:shadow-xl hover:-translate-y-1"
-                        data-en="❄️ Open Registration Portal" 
-                        data-fr="❄️ Ouvrir le portail d'inscription">
-                        ❄️ Open Registration Portal
-                    </a>
-                    <div class="hidden">
-                        <h3 class="mb-4 text-2xl font-bold text-white" data-en="Stay Updated" data-fr="Reste à jour" id="stay-updated">Stay Updated</h3>
-                        <p class="mb-6 text-lg text-ice-blue-100" data-en="Get notified when registration opens and receive exclusive updates!" data-fr="Sois avisé de l'ouverture des inscriptions et reçois des mises à jour exclusives!">Get notified when registration opens and receive exclusive updates!</p>
-                        <form class="flex flex-col gap-4 justify-center items-center w-full max-w-md sm:flex-row" action="https://docs.google.com/forms/d/e/1FAIpQLSeiKzwMFyy_dV9_eAJRLj663ViiB0F08ny8sGnuDjfblZWHwg/formResponse" method="GET" target="_blank" onsubmit="return resetAfterSubmit(event);">
-                            <!-- Update if we ever change the form -->
-                            <input type="hidden" name="submit" value="Submit">
-                            <input type="hidden" name="usp" value="pp_url">
-                            <input type="email"  name="entry.1548815878" placeholder="Enter your email" data-en-placeholder="Enter your email" data-fr-placeholder="Ton courriel" class="flex-1 px-6 py-3 text-lg text-white rounded-lg border-2 border-white backdrop-blur-sm transition-all bg-white/10 placeholder-white/70 focus:outline-none focus:border-ice-blue-200">
-                            <input type="hidden" name="entry.1287066897" value=""> <!-- First name -->
-                            <input type="hidden" name="entry.854837853" value="English">
-                            <input type="hidden" name="entry.1307065638" value="__other_option__">
-                            <input type="hidden" name="entry.1307065638.other_option_response" value="register section: brebeufhackathon.com newsletter field">
-                            <button type="submit" class="flex justify-center items-center px-4 py-3 text-lg font-semibold bg-gradient-to-r from-white rounded-lg shadow-lg transition-all transform to-ice-blue-100 text-ice-blue-700 hover:shadow-xl hover:translate-x-1" data-en="Submit →" data-fr="M'abonner →">Submit →</button>
-                        </form>
-                    </div>
-                </div>
-                <div class="flex flex-col justify-center items-center p-8 mt-12 text-center rounded-lg border backdrop-blur-md animate-scroll bg-white/10 border-white/20">
-                    <h3 class="mb-4 text-2xl font-semibold text-ice-blue-100" data-en="Want to help out instead?" data-fr="Envie d'aider autrement?">Want to help out instead?</h3>
-                    <p class="mb-6 max-w-2xl text-ice-blue-100" data-en="We're looking for volunteers to run the weekend, mentors to guide the teams and judges to evaluate the projects." data-fr="On cherche des bénévoles pour faire rouler la fin de semaine, des mentors pour guider les équipes et des juges pour évaluer les projets.">We're looking for volunteers to run the weekend, mentors to guide the teams and judges to evaluate the projects.</p>
-                    <div class="flex flex-col gap-4 sm:flex-row">
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdskjcML6HM-hRB1Fd7CKdPramb6QQZ3Q6Sq1J1uYhe4PrLfQ/viewform" target="_blank" rel="noopener" class="px-8 py-3 text-lg font-semibold rounded-full shadow-lg transition-all transform hover:shadow-xl hover:-translate-y-1 bg-white text-ice-blue-700" data-en="Become a volunteer" data-fr="Devenir bénévole">Become a volunteer</a>
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdRWe9BpWqU84NKFmTlfiuKDUf7ZztSwTDAjyEG_O9nwlAk1w/viewform" target="_blank" rel="noopener" class="px-8 py-3 text-lg font-semibold rounded-full shadow-lg transition-all transform hover:shadow-xl hover:-translate-y-1 bg-ice-blue-300 text-ice-blue-900" data-en="Become a mentor" data-fr="Devenir mentor">Become a mentor</a>
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdRWe9BpWqU84NKFmTlfiuKDUf7ZztSwTDAjyEG_O9nwlAk1w/viewform" target="_blank" rel="noopener" class="px-8 py-3 text-lg font-semibold rounded-full shadow-lg transition-all transform hover:shadow-xl hover:-translate-y-1 bg-ice-blue-900 text-white" data-en="Become a judge" data-fr="Devenir juge">Become a judge</a>
-                    </div>
-                </div>
-            </div>
-            <div class="absolute right-0 left-0 -bottom-1 z-10 h-20 bg-ice-blue-300 icicle" style="clip-path: polygon(0 100%, 20% 40%, 40% 100%, 60% 30%, 80% 100%, 100% 100%)"></div>
-        </section>
-
-        <!-- FAQ Section -->
-        <section id="faq" class="overflow-hidden relative py-20 bg-ice-blue-300">
-            <div class="relative z-10 px-5 mx-auto max-w-4xl">
-                <div class="mb-16 text-center">
-                    <h2 class="mb-4 text-5xl font-bold text-gray-800 drop-shadow-sm animate-scroll" data-en="Frequently Asked Questions" data-fr="Foire aux questions">Frequently Asked Questions</h2>
-                    <p class="text-xl text-ice-blue-800 animate-scroll" data-en="Everything you need to know about BrébeufHx" data-fr="Tout ce que tu as besoin de savoir à propos de BrébeufHx">Everything you need to know about BrébeufHx</p>
-                </div>
-                <div class="flex flex-col space-y-4">
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="Who can participate?" 
-                        question-fr="Qui peut participer?"
-                        answer-en="BrébeufHx is open to Quebec high school and CÉGEP students. You don't need prior coding experience!"
-                        answer-fr="BrébeufHx est ouvert aux étudiants du secondaire et du CÉGEP du Québec. Aucune expérience en programmation n'est requise!">
-                    </faq-item>
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="I don't know how to code! What should I do?"
-                        question-fr="Qu'est-ce que je fais si je ne sais pas coder?"
-                        answer-en="Not a problem at all! We want you to learn, so we've got exclusive challenges and prizes for beginners and even some for those who already know a bit about programming."
-                        answer-fr="Aucun problème! On veut te donner un environnement où tu peux apprendre. C'est pourquoi nous avons des défis et des prix exclusifs pour les débutants, et même pour ceux qui connaissent déjà un peu la programmation!">
-                    </faq-item>
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="When can I sign up?" 
-                        question-fr="Quand puis-je m'inscrire?"
-                        answer-en="Registrations are open!"
-                        answer-fr="Les inscriptions sont ouvertes!">
-                    </faq-item>
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="When is BrébeufHx?" 
-                        question-fr="Quand est BrébeufHx?"
-                        answer-en="BrébeufHx 10.0 takes place on <strong>January 8th and 9th, 2027</strong>, a Friday and a Saturday. We'll start on Friday after school, and end the next day at about the same time!"
-                        answer-fr="BrébeufHx 10.0 se déroule les <strong>8 et 9 janvier 2027</strong>, un vendredi et un samedi. On va commencer vendredi après l'école, et on termine le prochain jour à environ la même heure!">
-                    </faq-item>
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="Where is BrébeufHx taking place?" 
-                        question-fr="Où se déroule BrébeufHx?"
-                        answer-en="In person at Jean-de-Brébeuf College, at the following address: 3200, Chemin de la Côte-Sainte-Catherine Montreal, Quebec, H3T 1C1, Canada. It'll be awesome!"
-                        answer-fr="En présentiel au Collège Jean-de-Brébeuf, à l'adresse suivante : 3200, chemin de la Côte-Sainte-Catherine, Montréal (Québec), H3T 1C1, Canada. Ça va être génial!">
-                    </faq-item>
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="What are the prizes?" 
-                        question-fr="Quels sont les prix offerts?"
-                        answer-en="Mechanical keyboards, monitors, AirPods, other headphones, and software have all been given to the winners of our previous editions. We'll be announcing the specific prizes in our newsletter!"
-                        answer-fr="Des claviers mécaniques, des écrans, des AirPods, d'autres écouteurs et des logiciels ont tous été offerts aux gagnants des éditions précédentes. Nous allons bientôt annoncer les prix spécifiques sur notre newsletter!">
-                    </faq-item>
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="How much does it cost?" 
-                        question-fr="Ça coûte combien pour m'inscrire?"
-                        answer-en="Nothing! BrébeufHx is free to attend and participate, thanks to our sponsors, and will stay that way for years to come!"
-                        answer-fr="Ça ne te coûte rien! BrébeufHx est un événement gratuit et le restera pour des années à venir, grâce à nos commanditaires!">
-                    </faq-item>
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="What should I bring?" 
-                        question-fr="Que devrais-je apporter?"
-                        answer-en="Bring your laptop, charger, your enthusiasm and, if you're in CÉGEP and staying overnight, a sleeping bag and a tooth brush! We'll provide food, drinks, and a great environment."
-                        answer-fr="Apporte ton portable, ton chargeur, ton enthousiasme et, si tu es au cégep et que tu restes la nuit, un sac de couchage et une brosse à dents! Nous fournirons la nourriture, les boissons et une super ambiance.">
-                    </faq-item>
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="Can high school students stay overnight?"
-                        question-fr="Les élèves du secondaire peuvent-ils rester la nuit?"
-                        answer-en="No. High school students are welcome to participate throughout the event, but <strong>they cannot stay overnight</strong>. They must leave the building by <strong>10 PM on Friday, January 8th</strong> and can come back starting at <strong>7 AM on Saturday, January 9th</strong>. CÉGEP students can stay overnight."
-                        answer-fr="Non. Les élèves du secondaire peuvent participer à tout l'événement, mais <strong>ils ne peuvent pas rester la nuit</strong>. Ils doivent quitter le Collège au plus tard à <strong>22 h le vendredi 8 janvier</strong> et peuvent revenir à partir de <strong>7 h le samedi 9 janvier</strong>. Les étudiants du cégep peuvent rester la nuit.">
-                    </faq-item>
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="Can I participate with a team?"
-                        question-fr="Est-ce que c'est individuel ou en équipe?"
-                        answer-en="You can work alone or in teams of up to 4 people. You can find teammates once registration opens in our Discord server, or in person through an ice breaking activity!"
-                        answer-fr="Tu peux travailler seul ou en équipes de jusqu'à 4 personnes. Tu peux trouver des coéquipiers, une fois l'inscription ouverte, sur notre serveur Discord, ou en personne avec une activité brise-glace!">
-                    </faq-item>
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="And what if I don't have an idea?"
-                        question-fr="Et si j'ai pas d'idées de projets?"
-                        answer-en="Don't worry! A lot of participants come up with an idea on the spot, as they talk to mentors or after their first workshop. We'll also have icebreaker activities so that you can both find your team and an idea. Otherwise, we'll also open up a Capture-The-Flag track this year for people who are more interested in breaking into things. Stay tuned through our newsletter!"
-                        answer-fr="Ce n'est pas un problème! Beaucoup de nos participants trouvent une idée sur place, en parlant avec des mentors ou durant leur premier atelier. Nous proposerons également des activités brise-glace pour te permettre de trouver ton équipe et/ou une idée. Par ailleurs, nous ouvrirons cette année un « Capture-The-Flag » pour les personnes qui préfèrent de briser des logiciels. Reste à l'afflut en t'abonnant à notre newsletter !">
-                    </faq-item>
-                    <faq-item
-                        class="animate-scroll"
-                        question-en="Is there a code of conduct?"
-                        question-fr="Est-ce qu'il y a un code de conduite?"
-                        answer-en="All participants are expected to follow the <a class='underline' href='https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md' target='_blank' rel='noopener'>MLH Code of Conduct</a> throughout the duration of the conference."
-                        answer-fr="Tous les participants sont tenus de respecter le <a class='underline' href='https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md' target='_blank' rel='noopener'>code de conduite de MLH</a> pendant toute la durée du hackathon.">
-                    </faq-item>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="py-16 text-white bg-gray-900">
-            <div class="grid gap-8 px-5 mx-auto mb-4 max-w-6xl md:grid-cols-3">
-                <div>
-                    <h3 class="mb-4 text-2xl font-bold text-ice-blue-400">❄️ BrébeufHx</h3>
-                    <p class="text-gray-400" data-en="Our 10th annual pre-university hackathon. Organized with ❤️ for Québec's future innovators." data-fr="Le 10e hackathon pré-universitaire annuel. Organisé avec ❤️ pour les futurs innovateurs du Québec.">Our 10th annual pre-university hackathon. Organized with ❤️ for Québec's future innovators.</p>
-                    <p class="mt-2 text-gray-400" data-en="Contact us at <a class=hover:underline href=mailto:team@brebeufhackathon.com>team@brebeufhackathon.com</a> for any questions or inquiries." data-fr="Contacte-nous à l'adresse <a class=hover:underline href=mailto:team@brebeufhackathon.com>team@brebeufhackathon.com</a> pour toute question.">Contact us at <a class="hover:underline" href="mailto:team@brebeufhackathon.com">team [at] brebeufhackathon [dot] com</a> for any questions or inquiries.</p>
-                </div>
-                <div>
-                    <h4 class="mb-4 text-xl font-semibold text-ice-blue-400" data-en="Quick Links" data-fr="Liens rapides">Quick Links</h4> 
-                    <ul class="space-y-2">
-                        <li><a href="#home" class="text-gray-400 transition-colors hover:text-ice-blue-400" data-en="Home" data-fr="Accueil" aria-label="Navigate to home page">Home</a></li>
-                        <li><a href="#about" class="text-gray-400 transition-colors hover:text-ice-blue-400" data-en="About" data-fr="À propos" aria-label="Navigate to about page">About</a></li>
-                        <li><a href="#sponsors" class="text-gray-400 transition-colors hover:text-ice-blue-400" data-en="Sponsors" data-fr="Partenaires" aria-label="Navigate to sponsors page">Sponsors</a></li>
-                        <li><a href="register.html" class="text-gray-400 transition-colors hover:text-ice-blue-400" data-en="Register" data-fr="S'inscrire" aria-label="Open sign up page">Register</a></li>
-                        <li><a href="https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md" target="_blank" rel="noopener" class="text-gray-400 transition-colors hover:text-ice-blue-400" data-en="MLH Code of Conduct" data-fr="Code de conduite de MLH" aria-label="Open the MLH Code of Conduct">MLH Code of Conduct</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="mb-4 text-xl font-semibold text-ice-blue-400" data-en="Connect" data-fr="Réseaux sociaux">Connect</h4>
-                    <div class="flex space-x-4">
-                        <!-- Bootstrap Icons -->
-                        <a href="https://www.instagram.com/brebeufhx" aria-label="Instagram page" class="w-10 h-10 bg-gray-800 rounded-full transition-all transform hover:bg-ice-blue-500 hover:-translate-y-1 overflow-hidden">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="m-[9px] w-8 h-8 text-white">
-                                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
-                            </svg>
-                        </a>
-                        <a href="https://www.facebook.com/BrebeufHx" aria-label="Facebook page" class="w-10 h-10 bg-gray-800 rounded-full transition-all transform hover:bg-ice-blue-500 hover:-translate-y-1 overflow-hidden">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="m-[9px] w-8 h-8 text-white">
-                                <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
-                            </svg>
-                        </a>
-                        <a href="#" aria-label="Discord server" class="w-10 h-10 bg-gray-800 rounded-full transition-all transform hover:bg-ice-blue-500 hover:-translate-y-1 overflow-hidden" onclick="alert(window.lang == 'en' ? 'Coming soon!' : 'À venir 👀')">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="m-[9px] w-8 h-8 text-white">
-                                <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
-                            </svg>
-                        </a>
-                        <a href="https://www.linkedin.com/company/brebeufhx" aria-label="LinkedIn page" class="w-10 h-10 bg-gray-800 rounded-full transition-all transform hover:bg-ice-blue-500 hover:-translate-y-1 overflow-hidden">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="m-[9px] w-8 h-8 text-white">
-                                <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </footer>
-        <script>
-            function resetAfterSubmit(e) {
-                // make sure that the form is submitted before resetting by adding the reset at the end of the call stack
-                setTimeout(() => e.target.reset(), 0);
-                return true;
-            }
-        </script>
-        <script src="lib/mobileNavMenu.js" type="module"></script>
-        <script src="lib/navbar.js" type="module" ></script>
-        <script src="lib/smoothScrolling.js" type="module"></script>
-        <script src="lib/snowflakes.js" type="module" defer></script>
-        <script src="lib/animateOnScroll.js" type="module" defer></script>
-        <script src="lib/i18n.js" type="module" defer></script>
-        <script src="lib/countdown.js" type="module" defer></script>
-        <script src="components/FAQItem.js" type="module" defer></script>
-        <script src="components/FeatureCard.js" type="module"></script>
-        <script src="components/StatsCard.js" type="module" defer></script>
-        <script src="components/TimelineItem.js" type="module" defer></script>
-    </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Metadata -->
+<title>BrébeufHx 10.0</title>
+<meta name="description" content="BrebeufHx is a free pre-university hackathon for everyone, from advanced programmers to those who want to learn, improve their coding skills or participate in fun activities." />
+<link rel="icon" sizes="16x16 24x24 32x32 48x48 64x64 72x72 96x96 128x128" href="/assets/favicon.ico" type="image/x-icon" />
+<!-- https://developer.x.com/en/docs/x-for-websites/cards/overview/markup -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="og:title" content="BrébeufHx 10.0" />
+<meta name="og:description" content="BrebeufHx is a free pre-university hackathon for everyone, from advanced programmers to those who want to learn, improve their coding skills or participate in fun activities." />
+<meta name="og:image" content="https://brebeufhackathon.com/assets/social-banner.webp" />
+<meta name="og:image:alt" content="A picture taken from outside the Old Chapel at Jean-de-Brébeuf College. The sides of the doors, wide open, are visible from the sides, and inside is present the usual hubbub seen at a Hackathon, with mentors and participants in frame either sitting or moving around. The logo of BrébeufHx, a white vector brain, is present on top of the word BREBEUFHX in a futuristic round font. The entire image is tinted with a cyan-like color." />
+<link rel="canonical" href="https://brebeufhackathon.com/">
+<link rel="preload" href="assets/desktop/wall.png" as="image" fetchpriority="high">
+<link rel="preload" href="assets/fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eea36c434e124dfab885e1ddd0b94bf0"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<nav>
+<a class="logo" href="#top">BrébeufHx</a>
+<div><a class="wide" href="#nuit"><span data-en="The event" data-fr="L&#x27;événement">The event</span></a><a class="wide" href="#horaire"><span data-en="Schedule" data-fr="Horaire">Schedule</span></a><a class="wide" href="#aider"><span data-en="Help out" data-fr="Aider">Help out</span></a><a class="wide" href="#faq">FAQ</a><button id="lang" type="button" aria-label="Passer au français">FR</button></div>
+</nav>
+<main id="top">
+<div id="desk">
+<img id="wall" src="assets/desktop/wall.png" alt="" width="460" height="306">
+<h1>BrébeufHx <span>10.0</span></h1>
+<section class="win w1" id="register"><header><b><span data-en="Welcome" data-fr="Bienvenue">Welcome</span></b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><p class="lead"><span data-en="The pre-university hackathon" data-fr="Le hackathon pré-universitaire">The pre-university hackathon</span></p><p class="when"><span data-en="January 8 and 9, 2027" data-fr="8 et 9 janvier 2027">January 8 and 9, 2027</span><span>Collège Jean-de-Brébeuf, Montréal<br>3200, chemin de la Côte-Sainte-Catherine</span></p><div class="act"><a class="btn" href="/register.html"><span data-en="Register" data-fr="S&#x27;inscrire">Register</span></a><a class="btn alt" href="https://brebeufhackathon.com/discord">Discord</a></div>
+<!-- Liens de la 9e édition : remettre quand le Devpost et le HackerRank de la 10e seront créés
+<a href="https://brebeufhx-9-0.devpost.com">Devpost</a>
+<a href="https://www.hackerrank.com/brebeufhx-1759027297">HackerRank</a>
+--></div></section>
+<section class="win w2"><header><b><span data-en="Starts in" data-fr="Début dans">Starts in</span></b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><div class="cd" role="timer" data-en-label="Time left before kickoff" data-fr-label="Temps restant avant le début" aria-label="Time left before kickoff">
+<div><b data-cd="0">00</b><span data-en="days" data-fr="jours">days</span></div><div><b data-cd="1">00</b><span data-en="hours" data-fr="heures">hours</span></div><div><b data-cd="2">00</b>min</div><div><b data-cd="3">00</b>s</div>
+</div></div></section>
+<section class="win w3 shut"><header><b><span data-en="Snake" data-fr="Serpent">Snake</span></b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="false"><i></i></button></header><div class="in"><canvas id="game" width="240" height="176" tabindex="0" role="img" data-en-label="Snake game. Play with the arrow keys." data-fr-label="Jeu du serpent. Flèches pour jouer." aria-label="Snake game. Play with the arrow keys."></canvas><div class="bar"><span><span data-en="Score" data-fr="Points">Score</span> <b id="pts">0</b></span><button type="button" class="btn sm" id="play"><span data-en="Play" data-fr="Jouer">Play</span></button></div><div class="pad"><button type="button" data-d="-1,0" data-en-label="Left" data-fr-label="Gauche" aria-label="Left">◀</button><button type="button" data-d="0,-1" data-en-label="Up" data-fr-label="Haut" aria-label="Up">▲</button><button type="button" data-d="0,1" data-en-label="Down" data-fr-label="Bas" aria-label="Down">▼</button><button type="button" data-d="1,0" data-en-label="Right" data-fr-label="Droite" aria-label="Right">▶</button></div></div></section>
+<div class="task"><a class="btn sm" href="/register.html"><span data-en="Register" data-fr="S&#x27;inscrire">Register</span></a><time id="clock"></time></div>
+</div>
+<div class="room">
+<section class="win intro" id="nuit"><header><b><span data-en="Read me" data-fr="Lisez-moi">Read me</span></b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><h2><span data-en="You show up Friday after school. You leave Saturday with something you built." data-fr="Tu arrives vendredi après l&#x27;école. Tu repars samedi avec un projet que tu as construit.">You show up Friday after school. You leave Saturday with something you built.</span></h2><dl>
+<div><dt><span data-en="Who" data-fr="Pour qui">Who</span></dt><dd><span data-en="High school and CÉGEP students from across Quebec. No experience needed." data-fr="Secondaire et cégep, partout au Québec. Aucune expérience requise.">High school and CÉGEP students from across Quebec. No experience needed.</span></dd></div>
+<div><dt><span data-en="Team" data-fr="Équipe">Team</span></dt><dd><span data-en="Solo or up to four. We&#x27;ll help you find people on site." data-fr="Seul ou jusqu&#x27;à quatre. On t&#x27;aide à trouver du monde sur place.">Solo or up to four. We'll help you find people on site.</span></dd></div>
+<div><dt><span data-en="Price" data-fr="Prix d&#x27;entrée">Price</span></dt><dd><span data-en="Free, meals and snacks included." data-fr="Gratuit, repas et collations compris.">Free, meals and snacks included.</span></dd></div>
+<div><dt><span data-en="Place" data-fr="Lieu">Place</span></dt><dd>Collège Jean-de-Brébeuf<br>3200, chemin de la Côte-Sainte-Catherine</dd></div>
+</dl></div></section>
+<div class="pics"><section class="win p5821"><header><b>chapelle.bmp</b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><button type="button" class="ph" aria-pressed="false" data-en-label="The open doors of the old chapel. Show the real photo" data-fr-label="Les portes ouvertes de l&#39;ancienne chapelle. Afficher la vraie photo" aria-label="The open doors of the old chapel. Show the real photo"><img loading="lazy" src="assets/desktop/5821.webp" alt=""><img loading="lazy" class="px" src="assets/desktop/5821-px.png" alt=""></button></div></section><section class="win p3053"><header><b>public.bmp</b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><button type="button" class="ph" aria-pressed="false" data-en-label="The audience at the ceremony. Show the real photo" data-fr-label="Le public pendant la cérémonie. Afficher la vraie photo" aria-label="The audience at the ceremony. Show the real photo"><img loading="lazy" src="assets/desktop/3053.webp" alt=""><img loading="lazy" class="px" src="assets/desktop/3053-px.png" alt=""></button></div></section><section class="win p3416"><header><b>code.bmp</b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><button type="button" class="ph" aria-pressed="false" data-en-label="Two participants looking at their code. Show the real photo" data-fr-label="Deux participants devant leur code. Afficher la vraie photo" aria-label="Two participants looking at their code. Show the real photo"><img loading="lazy" src="assets/desktop/3416.webp" alt=""><img loading="lazy" class="px" src="assets/desktop/3416-px.png" alt=""></button></div></section><section class="win p3538"><header><b>mentor.bmp</b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><button type="button" class="ph" aria-pressed="false" data-en-label="A mentor talking with a participant. Show the real photo" data-fr-label="Un mentor discute avec un participant. Afficher la vraie photo" aria-label="A mentor talking with a participant. Show the real photo"><img loading="lazy" src="assets/desktop/3538.webp" alt=""><img loading="lazy" class="px" src="assets/desktop/3538-px.png" alt=""></button></div></section></div>
+<section class="win nums"><header><b><span data-en="Last year" data-fr="L&#x27;an dernier">Last year</span></b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><ul>
+<li class="xl"><b>180+</b><span data-en="participants" data-fr="participants">participants</span></li>
+<li><b>18</b><span data-en="projects submitted" data-fr="projets soumis">projects submitted</span></li>
+<li><b>22</b><span data-en="beginner winners" data-fr="gagnants débutants">beginner winners</span></li>
+<li><b>2</b><span data-en="tracks" data-fr="cheminements">tracks</span></li>
+<li><b>9</b><span data-en="schools" data-fr="écoles">schools</span></li>
+<li><b>8</b><span data-en="activities and workshops" data-fr="activités et ateliers">activities and workshops</span></li>
+</ul></div></section>
+<div class="two"><section class="win" id="horaire"><header><b><span data-en="Schedule" data-fr="Horaire">Schedule</span></b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><ol>
+<li><time><span data-en="Fri 5 PM" data-fr="Ven. 17 h">Fri 5 PM</span></time><span><span data-en="Kickoff" data-fr="Début">Kickoff</span></span></li>
+<li><time><span data-en="Fri 10 PM" data-fr="Ven. 22 h">Fri 10 PM</span></time><span><span data-en="High school students head home" data-fr="Départ des élèves du secondaire">High school students head home</span><small><span data-en="CÉGEP students can stay the night." data-fr="Les cégépiens peuvent passer la nuit sur place.">CÉGEP students can stay the night.</span></small></span></li>
+<li><time><span data-en="Sat 7 AM" data-fr="Sam. 7 h">Sat 7 AM</span></time><span><span data-en="High school students return" data-fr="Retour du secondaire">High school students return</span></span></li>
+<li><time><span data-en="Sat around 5 PM" data-fr="Sam. vers 17 h">Sat around 5 PM</span></time><span><span data-en="Wrap-up" data-fr="Fin">Wrap-up</span></span></li>
+</ol><p class="soft"><span data-en="The full workshop and activity schedule is coming soon." data-fr="L&#x27;horaire détaillé des ateliers et des activités arrive bientôt.">The full workshop and activity schedule is coming soon.</span></p>
+<!-- Google Calendar 10.0 : coller l'identifiant de l'agenda public à la place de CALENDAR_ID, puis enlever ce commentaire
+<iframe class="cal" title="Horaire / Schedule" loading="lazy" src="https://calendar.google.com/calendar/embed?src=CALENDAR_ID&amp;ctz=America%2FToronto&amp;mode=AGENDA&amp;dates=20270108%2F20270110&amp;showTitle=0&amp;showPrint=0&amp;showCalendars=0&amp;showTabs=0"></iframe>
+-->
+</div></section>
+<section class="win" id="aider"><header><b><span data-en="Come help" data-fr="Viens aider">Come help</span></b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><div class="roles">
+<a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdRWe9BpWqU84NKFmTlfiuKDUf7ZztSwTDAjyEG_O9nwlAk1w/viewform"><b><span data-en="Become a mentor" data-fr="Devenir mentor">Become a mentor</span></b><span><span data-en="Guide teams while they build." data-fr="Guide les équipes pendant qu&#x27;elles construisent.">Guide teams while they build.</span></span></a>
+<a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdRWe9BpWqU84NKFmTlfiuKDUf7ZztSwTDAjyEG_O9nwlAk1w/viewform"><b><span data-en="Become a judge" data-fr="Devenir juge">Become a judge</span></b><span><span data-en="Evaluate the projects at the end." data-fr="Évalue les projets à la fin.">Evaluate the projects at the end.</span></span></a>
+<a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdskjcML6HM-hRB1Fd7CKdPramb6QQZ3Q6Sq1J1uYhe4PrLfQ/viewform"><b><span data-en="Volunteer" data-fr="Devenir bénévole">Volunteer</span></b><span><span data-en="Keep the weekend running." data-fr="Fais rouler la fin de semaine.">Keep the weekend running.</span></span></a>
+</div></div></section></div>
+<section class="win faq" id="faq"><header><b><span data-en="Help: frequently asked questions" data-fr="Aide : questions fréquentes">Help: frequently asked questions</span></b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><details><summary><span data-en="Who can participate?" data-fr="Qui peut participer?">Who can participate?</span><i aria-hidden="true"></i></summary><p data-en="BrébeufHx is open to Quebec high school and CÉGEP students. You don&#x27;t need prior coding experience!" data-fr="BrébeufHx est ouvert aux étudiants du secondaire et du CÉGEP du Québec. Aucune expérience en programmation n&#x27;est requise!">BrébeufHx is open to Quebec high school and CÉGEP students. You don't need prior coding experience!</p></details>
+<details><summary><span data-en="I don&#x27;t know how to code! What should I do?" data-fr="Qu&#x27;est-ce que je fais si je ne sais pas coder?">I don't know how to code! What should I do?</span><i aria-hidden="true"></i></summary><p data-en="Not a problem at all! We want you to learn, so we&#x27;ve got exclusive challenges and prizes for beginners and even some for those who already know a bit about programming." data-fr="Aucun problème! On veut te donner un environnement où tu peux apprendre. C&#x27;est pourquoi nous avons des défis et des prix exclusifs pour les débutants, et même pour ceux qui connaissent déjà un peu la programmation!">Not a problem at all! We want you to learn, so we've got exclusive challenges and prizes for beginners and even some for those who already know a bit about programming.</p></details>
+<details><summary><span data-en="When can I sign up?" data-fr="Quand puis-je m&#x27;inscrire?">When can I sign up?</span><i aria-hidden="true"></i></summary><p data-en="Registrations are open!" data-fr="Les inscriptions sont ouvertes!">Registrations are open!</p></details>
+<details><summary><span data-en="When is BrébeufHx?" data-fr="Quand est BrébeufHx?">When is BrébeufHx?</span><i aria-hidden="true"></i></summary><p data-en="BrébeufHx 10.0 takes place on &lt;strong&gt;January 8th and 9th, 2027&lt;/strong&gt;, a Friday and a Saturday. We&#x27;ll start on Friday after school, and end the next day at about the same time!" data-fr="BrébeufHx 10.0 se déroule les &lt;strong&gt;8 et 9 janvier 2027&lt;/strong&gt;, un vendredi et un samedi. On va commencer vendredi après l&#x27;école, et on termine le prochain jour à environ la même heure!">BrébeufHx 10.0 takes place on <strong>January 8th and 9th, 2027</strong>, a Friday and a Saturday. We'll start on Friday after school, and end the next day at about the same time!</p></details>
+<details><summary><span data-en="Where is BrébeufHx taking place?" data-fr="Où se déroule BrébeufHx?">Where is BrébeufHx taking place?</span><i aria-hidden="true"></i></summary><p data-en="In person at Jean-de-Brébeuf College, at the following address: 3200, Chemin de la Côte-Sainte-Catherine Montreal, Quebec, H3T 1C1, Canada. It&#x27;ll be awesome!" data-fr="En présentiel au Collège Jean-de-Brébeuf, à l&#x27;adresse suivante : 3200, chemin de la Côte-Sainte-Catherine, Montréal (Québec), H3T 1C1, Canada. Ça va être génial!">In person at Jean-de-Brébeuf College, at the following address: 3200, Chemin de la Côte-Sainte-Catherine Montreal, Quebec, H3T 1C1, Canada. It'll be awesome!</p></details>
+<details><summary><span data-en="What are the prizes?" data-fr="Quels sont les prix offerts?">What are the prizes?</span><i aria-hidden="true"></i></summary><p data-en="Mechanical keyboards, monitors, AirPods, other headphones, and software have all been given to the winners of our previous editions. We&#x27;ll be announcing the specific prizes in our newsletter!" data-fr="Des claviers mécaniques, des écrans, des AirPods, d&#x27;autres écouteurs et des logiciels ont tous été offerts aux gagnants des éditions précédentes. Nous allons bientôt annoncer les prix spécifiques sur notre newsletter!">Mechanical keyboards, monitors, AirPods, other headphones, and software have all been given to the winners of our previous editions. We'll be announcing the specific prizes in our newsletter!</p></details>
+<details><summary><span data-en="How much does it cost?" data-fr="Ça coûte combien pour m&#x27;inscrire?">How much does it cost?</span><i aria-hidden="true"></i></summary><p data-en="Nothing! BrébeufHx is free to attend and participate, thanks to our sponsors, and will stay that way for years to come!" data-fr="Ça ne te coûte rien! BrébeufHx est un événement gratuit et le restera pour des années à venir, grâce à nos commanditaires!">Nothing! BrébeufHx is free to attend and participate, thanks to our sponsors, and will stay that way for years to come!</p></details>
+<details><summary><span data-en="What should I bring?" data-fr="Que devrais-je apporter?">What should I bring?</span><i aria-hidden="true"></i></summary><p data-en="Bring your laptop, charger, your enthusiasm and, if you&#x27;re in CÉGEP and staying overnight, a sleeping bag and a tooth brush! We&#x27;ll provide food, drinks, and a great environment." data-fr="Apporte ton portable, ton chargeur, ton enthousiasme et, si tu es au cégep et que tu restes la nuit, un sac de couchage et une brosse à dents! Nous fournirons la nourriture, les boissons et une super ambiance.">Bring your laptop, charger, your enthusiasm and, if you're in CÉGEP and staying overnight, a sleeping bag and a tooth brush! We'll provide food, drinks, and a great environment.</p></details>
+<details><summary><span data-en="Can high school students stay overnight?" data-fr="Les élèves du secondaire peuvent-ils rester la nuit?">Can high school students stay overnight?</span><i aria-hidden="true"></i></summary><p data-en="No. High school students are welcome to participate throughout the event, but &lt;strong&gt;they cannot stay overnight&lt;/strong&gt;. They must leave the building by &lt;strong&gt;10 PM on Friday, January 8th&lt;/strong&gt; and can come back starting at &lt;strong&gt;7 AM on Saturday, January 9th&lt;/strong&gt;. CÉGEP students can stay overnight." data-fr="Non. Les élèves du secondaire peuvent participer à tout l&#x27;événement, mais &lt;strong&gt;ils ne peuvent pas rester la nuit&lt;/strong&gt;. Ils doivent quitter le Collège au plus tard à &lt;strong&gt;22 h le vendredi 8 janvier&lt;/strong&gt; et peuvent revenir à partir de &lt;strong&gt;7 h le samedi 9 janvier&lt;/strong&gt;. Les étudiants du cégep peuvent rester la nuit.">No. High school students are welcome to participate throughout the event, but <strong>they cannot stay overnight</strong>. They must leave the building by <strong>10 PM on Friday, January 8th</strong> and can come back starting at <strong>7 AM on Saturday, January 9th</strong>. CÉGEP students can stay overnight.</p></details>
+<details><summary><span data-en="Can I participate with a team?" data-fr="Est-ce que c&#x27;est individuel ou en équipe?">Can I participate with a team?</span><i aria-hidden="true"></i></summary><p data-en="You can work alone or in teams of up to 4 people. You can find teammates once registration opens in our Discord server, or in person through an ice breaking activity!" data-fr="Tu peux travailler seul ou en équipes de jusqu&#x27;à 4 personnes. Tu peux trouver des coéquipiers, une fois l&#x27;inscription ouverte, sur notre serveur Discord, ou en personne avec une activité brise-glace!">You can work alone or in teams of up to 4 people. You can find teammates once registration opens in our Discord server, or in person through an ice breaking activity!</p></details>
+<details><summary><span data-en="And what if I don&#x27;t have an idea?" data-fr="Et si j&#x27;ai pas d&#x27;idées de projets?">And what if I don't have an idea?</span><i aria-hidden="true"></i></summary><p data-en="Don&#x27;t worry! A lot of participants come up with an idea on the spot, as they talk to mentors or after their first workshop. We&#x27;ll also have icebreaker activities so that you can both find your team and an idea. Otherwise, we&#x27;ll also open up a Capture-The-Flag track this year for people who are more interested in breaking into things. Stay tuned through our newsletter!" data-fr="Ce n&#x27;est pas un problème! Beaucoup de nos participants trouvent une idée sur place, en parlant avec des mentors ou durant leur premier atelier. Nous proposerons également des activités brise-glace pour te permettre de trouver ton équipe et/ou une idée. Par ailleurs, nous ouvrirons cette année un « Capture-The-Flag » pour les personnes qui préfèrent de briser des logiciels. Reste à l&#x27;afflut en t&#x27;abonnant à notre newsletter !">Don't worry! A lot of participants come up with an idea on the spot, as they talk to mentors or after their first workshop. We'll also have icebreaker activities so that you can both find your team and an idea. Otherwise, we'll also open up a Capture-The-Flag track this year for people who are more interested in breaking into things. Stay tuned through our newsletter!</p></details>
+<details><summary><span data-en="Is there a code of conduct?" data-fr="Est-ce qu&#x27;il y a un code de conduite?">Is there a code of conduct?</span><i aria-hidden="true"></i></summary><p data-en="All participants are expected to follow the &lt;a class=&#x27;underline&#x27; href=&#x27;https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md&#x27; target=&#x27;_blank&#x27; rel=&#x27;noopener&#x27;&gt;MLH Code of Conduct&lt;/a&gt; throughout the duration of the conference." data-fr="Tous les participants sont tenus de respecter le &lt;a class=&#x27;underline&#x27; href=&#x27;https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md&#x27; target=&#x27;_blank&#x27; rel=&#x27;noopener&#x27;&gt;code de conduite de MLH&lt;/a&gt; pendant toute la durée du hackathon.">All participants are expected to follow the <a class='underline' href='https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md' target='_blank' rel='noopener'>MLH Code of Conduct</a> throughout the duration of the conference.</p></details><p class="soft"><a href="mailto:team@brebeufhackathon.com">team@brebeufhackathon.com</a></p></div></section>
+<section class="win spons" id="sponsors"><header><b><span data-en="Made possible by" data-fr="Rendu possible par">Made possible by</span></b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><div class="logos big"><img src="assets/logos/lacoop.webp" alt="La COOP Brébeuf" width="244" height="300" style="height:120px;width:auto" loading="lazy">
+<img src="assets/logos/ovhcloud.webp" alt="OVHcloud" width="520" height="84" style="height:34px;width:auto" loading="lazy">
+<img src="assets/logos/morganstanley.webp" alt="Morgan Stanley" width="520" height="77" style="height:36px;width:auto" loading="lazy">
+<img src="assets/logos/inlibro.webp" alt="inLibro" width="314" height="64" style="height:46px;width:auto" loading="lazy">
+<img src="assets/logos/frv.webp" alt="Front Row Ventures" width="520" height="182" style="height:66px;width:auto" loading="lazy"></div>
+<div class="logos"><a href="https://www.antidote.info/" rel="nofollow sponsored"><img src="assets/logos/druide.webp" alt="Druide" width="520" height="173" style="height:50px;width:auto" loading="lazy"></a>
+<img src="assets/logos/asso.webp" alt="Association des parents du Collège Jean-de-Brébeuf" width="520" height="157" style="height:50px;width:auto" loading="lazy">
+<img src="assets/logos/dominos.webp" alt="Domino's" width="300" height="300" style="height:70px;width:auto" loading="lazy">
+<img src="assets/logos/ageb.webp" alt="AGEB" width="304" height="300" style="height:70px;width:auto" loading="lazy">
+<a href="https://nordvpn.com/hackathons" rel="nofollow sponsored"><img src="assets/logos/nord.webp" alt="NordVPN" width="520" height="113" style="height:26px;width:auto" loading="lazy"></a>
+<a href="https://incogni.com/" rel="nofollow sponsored"><img src="assets/logos/incogni_black.webp" alt="incogni" width="520" height="173" style="height:38px;width:auto" loading="lazy"></a>
+<a href="https://nordpass.com/" rel="nofollow sponsored"><img src="assets/logos/nordpass.webp" alt="NordPass" width="366" height="300" style="height:62px;width:auto" loading="lazy"></a>
+<a href="https://saily.com/" rel="nofollow sponsored"><img src="assets/logos/saily.webp" alt="Saily" width="520" height="225" style="height:44px;width:auto" loading="lazy"></a>
+<a href="https://nordprotect.com/" rel="nofollow sponsored"><img src="assets/logos/nordprotect.webp" alt="NordProtect" width="459" height="300" style="height:58px;width:auto" loading="lazy"></a>
+<a href="https://nexos.ai" rel="nofollow sponsored"><img src="assets/logos/nexos-ai.webp" alt="nexos.ai" width="520" height="93" style="height:28px;width:auto" loading="lazy"></a>
+<img src="assets/logos/quebecscience.webp" alt="Québec Science" width="520" height="108" style="height:34px;width:auto" loading="lazy">
+<a href="https://mlh.link/purebuttons" rel="nofollow sponsored"><img src="assets/logos/purebuttons.webp" alt="Pure Buttons" width="520" height="204" style="height:50px;width:auto" loading="lazy"></a>
+<a href="https://offscriptstore.com" rel="nofollow sponsored"><img src="assets/logos/offscript.webp" alt="Off Script" width="300" height="300" style="height:80px;width:auto" loading="lazy"></a>
+<img src="assets/logos/alamine.webp" alt="Al-Amine" width="225" height="225" style="height:70px;width:auto" loading="lazy">
+<img src="assets/logos/sandwicherieviet.webp" alt="Sandwicherie Viet" width="306" height="300" style="height:80px;width:auto" loading="lazy"></div>
+<h3><span data-en="Partners" data-fr="Partenaires">Partners</span></h3>
+<div class="logos"><a href="https://mlh.io/?utm_source=brebeufhackathon.com"><img src="assets/logos/mlh-logo-color.webp" alt="Major League Hacking" width="520" height="220" style="height:50px;width:auto" loading="lazy"></a>
+<a href="https://www.marihacks.com/?utm_source=brebeufhackathon.com"><img src="assets/logos/marihacks.webp" alt="MariHacks" width="401" height="300" style="height:60px;width:auto" loading="lazy"></a>
+<a href="https://tailed.ca/?utm_source=brebeufhackathon.com" rel="nofollow sponsored"><img src="assets/logos/tailed.webp" alt="Tail'ed" width="520" height="206" style="height:50px;width:auto" loading="lazy"></a></div></div></section>
+<div class="two"><section class="win news"><header><b><span data-en="Newsletter" data-fr="Infolettre">Newsletter</span></b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><h2><span data-en="Stay updated" data-fr="Reste à jour">Stay updated</span></h2><p><span data-en="Get BrébeufHx news by email." data-fr="Reçois les nouvelles de BrébeufHx par courriel.">Get BrébeufHx news by email.</span></p>
+<form id="news" action="https://docs.google.com/forms/d/e/1FAIpQLSeiKzwMFyy_dV9_eAJRLj663ViiB0F08ny8sGnuDjfblZWHwg/formResponse" method="GET" target="_blank">
+<!-- À mettre à jour si on change de formulaire Google -->
+<input type="hidden" name="submit" value="Submit">
+<input type="hidden" name="usp" value="pp_url">
+<input type="hidden" name="entry.1287066897" value="">
+<input type="hidden" name="entry.854837853" value="English">
+<input type="hidden" name="entry.1307065638" value="__other_option__">
+<input type="hidden" name="entry.1307065638.other_option_response" value="register section: brebeufhackathon.com newsletter field">
+<input type="email" name="entry.1548815878" required autocomplete="email" data-en-label="Your email" data-fr-label="Ton courriel" aria-label="Your email" data-en-placeholder="Your email" data-fr-placeholder="Ton courriel" placeholder="Your email">
+<button type="submit" class="btn"><span data-en="Subscribe" data-fr="M&#x27;abonner">Subscribe</span></button>
+</form></div></section>
+<section class="win join"><header><b><span data-en="Sponsors" data-fr="Commanditaires">Sponsors</span></b><button type="button" class="min" data-en-label="Minimize window" data-fr-label="Réduire la fenêtre" aria-label="Minimize window" aria-expanded="true"><i></i></button></header><div class="in"><h2><span data-en="Put your brand where tomorrow&#x27;s innovators are born" data-fr="Mettez votre marque là où naissent les innovateurs de demain">Put your brand where tomorrow's innovators are born</span></h2><div class="act"><a class="btn alt" href="mailto:sponsors@brebeufhackathon.com"><span data-en="Become a sponsor" data-fr="Devenir commanditaire">Become a sponsor</span></a><a class="btn alt" id="prospectus" href="/assets/sponsors/prospectus_english.pdf"><span data-en="See prospectus" data-fr="Voir le prospectus">See prospectus</span></a></div></div></section></div>
+</div>
+<section class="off"><h2><span data-en="It is now safe to turn off your computer&lt;br&gt;and come to the hackathon." data-fr="Tu peux maintenant éteindre ton ordinateur&lt;br&gt;et venir au hackathon.">It is now safe to turn off your computer<br>and come to the hackathon.</span></h2><p id="soon"><span data-en="See you in &lt;span id=&quot;left&quot;&gt;15 days&lt;/span&gt;." data-fr="On t&#x27;attend dans &lt;span id=&quot;left&quot;&gt;15 jours&lt;/span&gt;.">See you in <span id="left">15 days</span>.</span></p><div class="act"><a class="btn" href="/register.html"><span data-en="Save my spot" data-fr="Réserver ma place">Save my spot</span></a><a class="btn alt" href="https://brebeufhackathon.com/discord">Discord</a></div>
+<nav aria-label="Liens / Links"><a href="https://www.instagram.com/brebeufhx">Instagram</a><a href="https://www.facebook.com/BrebeufHx">Facebook</a><a href="https://www.linkedin.com/company/brebeufhx">LinkedIn</a><a href="https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md"><span data-en="MLH Code of Conduct" data-fr="Code de conduite de MLH">MLH Code of Conduct</span></a><a href="mailto:team@brebeufhackathon.com">team@brebeufhackathon.com</a></nav></section>
+</main>
+<a class="mlh" href="https://mlh.io/na?utm_source=na-hackathon&utm_medium=TrustBadge&utm_campaign=2027-season&utm_content=white"><img src="https://s3.amazonaws.com/logged-assets/trust-badge/2027/mlh-trust-badge-2027-white.svg" alt="Major League Hacking 2027 Hackathon Season" width="393" height="688"></a>
+<script src="lib/i18n.js"></script>
+<script src="lib/countdown.js"></script>
+<script src="lib/desktop.js"></script>
+<script src="lib/snake.js"></script>
+</body>
 </html>
