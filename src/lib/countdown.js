@@ -1,7 +1,7 @@
 // Compte à rebours de l'accueil et du mot de la fin
 {
-  // Début de l'événement : vendredi 8 janvier 2027, 17 h (heure de Montréal)
-  const START = new Date('2027-01-08T17:00:00-05:00');
+  // Début de l'événement : vendredi 8 janvier 2027, 19 h (heure de Montréal)
+  const START = new Date('2027-01-08T19:00:00-05:00');
   const cells = document.querySelectorAll('[data-cd]'), last = [];
 
   // Countdown digits: seven segments, unlit ones stay faintly visible.
