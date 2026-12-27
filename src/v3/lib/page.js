@@ -1,7 +1,7 @@
 // Langue, compte à rebours et défilement de l'accueil
 {
-  // Début de l'événement : vendredi 8 janvier 2027, 17 h (heure de Montréal)
-  const start = new Date('2027-01-08T17:00:00-05:00');
+  // Début de l'événement : vendredi 8 janvier 2027, 19 h (heure de Montréal)
+  const start = new Date('2027-01-08T19:00:00-05:00');
   const root = document.documentElement, btn = document.getElementById('lang'), nav = document.querySelector('nav');
   const cells = document.querySelectorAll('[data-cd]');
   const tick = () => {
