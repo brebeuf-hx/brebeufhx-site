@@ -7,6 +7,7 @@
     each('[data-en][data-fr]', (e) => { e.innerHTML = e.dataset[lang]; });
     each('[data-en-label]', (e) => e.setAttribute('aria-label', e.getAttribute(`data-${lang}-label`)));
     each('[data-en-placeholder]', (e) => { e.placeholder = e.getAttribute(`data-${lang}-placeholder`); });
+    each('[data-en-src]', (e) => { const src = e.getAttribute(`data-${lang}-src`); if (e.getAttribute('src') !== src) e.src = src; });
     btn.textContent = lang === 'fr' ? 'EN' : 'FR';
     btn.setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer au français');
     // Langue envoyée avec l'infolettre, et version du prospectus
